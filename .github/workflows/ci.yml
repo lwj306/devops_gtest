@@ -1,0 +1,29 @@
+name: C++ GTest CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装编译工具
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake
+
+      - name: 配置 CMake
+        run: cmake -B build
+
+      - name: 编译项目
+        run: cmake --build build
+
+      - name: 运行 gtest
+        run: ctest --test-dir build --output-on-failure
